@@ -9,7 +9,14 @@ Rowbit is a tracker DAW for composing songs in a vertical pattern grid. It targe
 Pre-implementation. The v0 specification and release train are confirmed, and the first v0.1.0 ticket is ready to start.
 
 - **Current version target:** `v0.1.0` — Core Tracker Preview
-- **First ticket:** `RB-001` — Technical Spike: Walking Skeleton
+- **First ticket:** [Issue #1](https://github.com/miateixeira/rowbit/issues/1) — `RB-001` Technical Spike: Walking Skeleton
+
+## Project tracking
+
+The backlog is broken into atomic issues grouped by version milestones on GitHub:
+
+- **[Issues](https://github.com/miateixeira/rowbit/issues)** — atomic tickets with acceptance criteria, labels, and dependencies
+- **[Milestones](https://github.com/miateixeira/rowbit/milestones)** — `v0.1.0` through `v1.2.0`, plus the unversioned `Backlog — v2+`
 
 ## Documentation
 
