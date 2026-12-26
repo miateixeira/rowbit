@@ -30,6 +30,10 @@ The backlog is broken into atomic issues grouped by version milestones on GitHub
 - **Audio I/O:** Core Audio on macOS; Oboe/AAudio on Android
 - **Connectivity:** fully offline and local
 
+## Contributing
+
+Work is issue-by-issue: one issue → one branch → atomic commits → one PR, reviewed and merged by the maintainer. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow and [`AGENTS.md`](AGENTS.md) for the agent working agreement. Run `./scripts/setup-dev.sh` after cloning to enable the local hooks.
+
 ## License
 
 Rowbit is released under the [MIT License](LICENSE).
