@@ -66,12 +66,12 @@ fn play(seconds: Option<f32>) -> Result<(), Box<dyn Error>> {
     let supported = device.default_output_config()?;
     let sample_format = supported.sample_format();
     let config: cpal::StreamConfig = supported.into();
-    let sample_rate = config.sample_rate.0;
+    let sample_rate = config.sample_rate;
     let channels = config.channels as usize;
 
     println!(
-        "device: {} | backend: {:?} | sample rate: {} Hz | buffer config: {:?} | sample format: {:?}",
-        device.name().unwrap_or_else(|_| "<unknown>".to_string()),
+        "device: {} | backend: {} | sample rate: {} Hz | buffer config: {:?} | sample format: {:?}",
+        device.id()?,
         host.id().name(),
         sample_rate,
         config.buffer_size,
@@ -84,7 +84,7 @@ fn play(seconds: Option<f32>) -> Result<(), Box<dyn Error>> {
         SampleFormat::F32 => {
             let mut engine = FixtureEngine::new(sample_rate);
             device.build_output_stream(
-                &config,
+                config,
                 move |data: &mut [f32], _| write_f32(&mut engine, data, channels),
                 err_fn,
                 None,
@@ -93,7 +93,7 @@ fn play(seconds: Option<f32>) -> Result<(), Box<dyn Error>> {
         SampleFormat::I16 => {
             let mut engine = FixtureEngine::new(sample_rate);
             device.build_output_stream(
-                &config,
+                config,
                 move |data: &mut [i16], _| write_i16(&mut engine, data, channels),
                 err_fn,
                 None,
@@ -102,7 +102,7 @@ fn play(seconds: Option<f32>) -> Result<(), Box<dyn Error>> {
         SampleFormat::U16 => {
             let mut engine = FixtureEngine::new(sample_rate);
             device.build_output_stream(
-                &config,
+                config,
                 move |data: &mut [u16], _| write_u16(&mut engine, data, channels),
                 err_fn,
                 None,

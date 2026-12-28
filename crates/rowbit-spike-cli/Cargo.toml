@@ -7,4 +7,4 @@ description = "RB-001 spike CLI: play the fixed proof fixture and export it to W
 
 [dependencies]
 rowbit-core = { path = "../rowbit-core" }
-cpal = "0.15"
+cpal = "0.18.2"
