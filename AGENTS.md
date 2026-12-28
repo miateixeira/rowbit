@@ -7,7 +7,7 @@ This file is mandatory reading for AI agents working in this repository. It work
 - **Product scope and release plan:** [`rowbit-v0-spec-and-roadmap.md`](rowbit-v0-spec-and-roadmap.md).
 - **Work items:** GitHub issues grouped by version milestones (`v0.1.0` … `v1.2.0`, plus the unversioned `Backlog — v2+`).
 - **Immediate scope:** the linked issue's acceptance criteria. If they conflict with the spec, or the issue looks underspecified, ask before implementing.
-- **Design:** once the design workflow is active, accepted Figma frames and exported design tokens are the visual source of truth. Figma integration and design issues are currently **paused by the maintainer**; do not create Figma issues, dependencies, or integration work until the maintainer says the connection approach is decided.
+- **Design:** accepted design artifacts under `design/` are the visual source of truth: design tokens/styles, the version's HTML/CSS interactive prototype, the Flutter Design Lab where scoped, baseline screenshots, and the version's design handoff document. Figma is not part of the workflow. If accepted design conflicts with the spec, ask the maintainer which takes precedence for that case.
 - **Decisions:** update the spec or add a short ADR only when the issue calls for it, or when the maintainer asks.
 
 ## Non-negotiable workflow
@@ -36,10 +36,12 @@ This file is mandatory reading for AI agents working in this repository. It work
    - Report exact verification commands/results. CI is the final authority once a check exists.
    - **Never approve, self-merge, enable auto-merge, or close a PR to bypass review.** The maintainer reviews and merges all PRs.
 
-5. **Figma / design gate (when active).**
-   - Do not implement a design-gated UI issue until its design-handoff dependency is complete and the maintainer has accepted the design.
-   - UI PRs must link the accepted Figma frame(s) and include screenshots or golden-test evidence.
-   - Figma work is currently paused; see “Sources of truth.”
+5. **Design gate (code-first workflow).**
+   - UI work is designed before it is implemented. Each version gets a just-in-time design track under `design/`: design tokens and styles, an interactive HTML/CSS prototype (`design/prototypes/<version>/`), a Flutter Design Lab for high-risk device validation where scoped (`design/design_lab/`), and a design handoff (`design/handoffs/<version>.md`).
+   - Do not implement a design-gated UI issue until its version's design-handoff issue is complete and the maintainer has accepted the design. For `v0.1.0`, `UI-SHELL` (#37) depends on the design handoff (#157), which transitively gates all UI implementation tickets.
+   - UI PRs must link the accepted prototype screen/state or handoff section, include before/after screenshots or golden-test evidence, and match accepted tokens/layouts.
+   - If implementation reveals a needed design change, raise it with the maintainer before diverging from the accepted design. Update the prototype/handoff through a design issue/PR, or record explicit maintainer approval in the UI issue, as appropriate.
+   - Later versions create their design track just in time before their UI tickets start. Do not jump ahead of the design gate.
 
 6. **After merge.**
    - The maintainer merges with **Rebase and merge**; GitHub auto-deletes the remote branch.
