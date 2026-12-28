@@ -34,6 +34,8 @@ The backlog is broken into atomic issues grouped by version milestones on GitHub
 
 Work is issue-by-issue: one issue → one branch → atomic commits → one PR, reviewed and merged by the maintainer. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the workflow and [`AGENTS.md`](AGENTS.md) for the agent working agreement. Run `./scripts/setup-dev.sh` after cloning to enable the local hooks.
 
+UI/UX is designed before implementation through checked-in HTML/CSS interactive prototypes and a small Flutter Design Lab, then approved in a design handoff before UI tickets begin. See [the design workflow](CONTRIBUTING.md#3-design-workflow-uiux); no Figma is required.
+
 ## License
 
 Rowbit is released under the [MIT License](LICENSE).
