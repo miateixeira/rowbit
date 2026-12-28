@@ -1,0 +1,10 @@
+[package]
+name = "rowbit-spike-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "RB-001 spike CLI: play the fixed proof fixture and export it to WAV"
+
+[dependencies]
+rowbit-core = { path = "../rowbit-core" }
+cpal = "0.15"
