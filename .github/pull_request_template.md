@@ -18,10 +18,10 @@ Closes #
 
 - 
 
-## UI / Figma (if applicable)
+## UI / design (if applicable)
 
-<!-- Required for UI PRs once the design workflow is active. -->
-- Figma frame(s):
+<!-- Required for UI PRs; UI implementation stays blocked until the version's design handoff is accepted. -->
+- Accepted design reference: <!-- prototype screen/state path, Design Lab screen, or handoff section -->
 - Design handoff accepted by maintainer: <!-- yes / N/A -->
 - Screenshots or golden-test evidence:
 
@@ -34,4 +34,4 @@ Closes #
 - [ ] CI passes (`pr-policy` and any available area checks)
 - [ ] Docs/changelog updated where needed
 - [ ] No unrelated changes, secrets, or generated build artifacts
-- [ ] If UI: design gate is satisfied and Figma frame(s) are linked
+- [ ] If UI: design gate is satisfied, the accepted design reference is linked, and screenshots/golden evidence are attached
