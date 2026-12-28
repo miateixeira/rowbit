@@ -1,0 +1,8 @@
+[package]
+name = "rowbit-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Rowbit shared engine (RB-001 spike scope)"
+
+[dependencies]
